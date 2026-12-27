@@ -20,7 +20,7 @@ Authenticated browser flows (roles, CRUD, settings, theme, notifications, narrow
 
 When performing that QA manually or with a harness:
 
-1. Copy the development SQLite file to a new file, for example `C:\Users\SERVER\AppData\Local\Temp\opencode\jiro-qa.sqlite`, and start a second server with `DB_DATABASE` pointing at the copy on a non-default port such as 8011.
+1. Copy the development SQLite file to a disposable temporary path outside the repository (for example `$env:TEMP\jiro-qa.sqlite`), and start a second server with `DB_DATABASE` pointing at the copy on a non-default port such as 8011.
 2. Create Admin/Editor/Viewer accounts with factories or `jiro:create-admin` **in the copy only**. Never reuse or change the normal development administrator.
-3. Run the checks against `127.0.0.1:8011`, then stop that server and keep the disposable database out of the repository.
-4. Record the flows exercised, viewport sizes, screenshots actually inspected, and any console/network failures in `docs/HANDOFF.md`.
+3. Run the checks against `127.0.0.1:8011`, then stop that server and delete or keep the disposable database out of the repository.
+4. Record the flows exercised, viewport sizes, screenshots actually inspected, and any console/network failures in your pull request description or session notes (if keeping a local file, `docs/HANDOFF.md` is gitignored).

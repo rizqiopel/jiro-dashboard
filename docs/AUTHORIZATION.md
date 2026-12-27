@@ -2,17 +2,19 @@
 
 ## Current implementation
 
-Application Settings: baseline Admin gets settings.view + settings.update. GET needs view, PUT requires both with active/auth/verified. Revision conflicts reject stale writes, audit records only changed field names. No role/credential/config changes. Public branding/defaults/support contacts are guest/auth-shared, not confidential. Latest seeding is 12 permissions/18 grants, superseding historical totals below. Default-setting changes do not send mass notifications.
+Baseline seeding creates **12 permissions and 18 role grants** from `config/jiro.php`.
 
-Notifications: all active verified roles can use their own inbox. No global inbox Admin bypass or extra permission is granted; all four routes start from `$request->user()->notifications()` and restrict supported notification type, including bulk-read. Foreign/missing UUIDs return 404. Project recipients must be active/verified with projects.view at send time, excluding actor. Account-management events go only to target, including inactive/unverified targets for later access. Content contains safe metadata without resource links or secret snapshots; resource routes enforce permissions independently. Profile deletion removes its notifications.
+Application Settings: baseline Admin gets `settings.view` + `settings.update`. `GET` needs `settings.view`, `PUT` requires both with active/auth/verified. Revision conflicts reject stale writes, and the audit log records only changed field names. No role/credential/config changes are exposed. Public branding/defaults/support contacts are guest/auth-shared, not confidential. Default-setting changes do not send mass notifications.
 
-Activity Log: baseline Admin also has `activity.view`; GET `/activity-log` requires auth + verified + this permission. Editor/Viewer cannot read it directly. There are no log update/delete endpoints. Actor relation shares only current id/name; deleted actors become null, with resource IDs preserved. Baseline seeding now defines 10 permissions/16 role grants, superseding the earlier Users-only totals below.
+Notifications: all active verified roles can use their own inbox. No global inbox Admin bypass or extra permission is granted; all four routes start from `$request->user()->notifications()` and restrict the supported notification type, including bulk-read. Foreign/missing UUIDs return 404. Project recipients must be active/verified with `projects.view` at send time, excluding the actor. Account-management events go only to the target, including inactive/unverified targets for later access. Content contains safe metadata without resource links or secret snapshots; resource routes enforce permissions independently. Profile deletion removes its notifications.
 
-Users expansion: baseline Admin now has `users.view`, `users.create`, `users.update`, `users.reset-password`. Editor/Viewer have none of these; every managed write also requires users.view plus auth/verified. No unrestricted Admin bypass, force-verification endpoint, or user-management delete endpoint exists. Deactivation replaces deletion in the management UI.
+Activity Log: baseline Admin has `activity.view`; `GET /activity-log` requires auth + verified + this permission. Editor/Viewer cannot read it directly. There are no log update/delete endpoints. Actor relation shares only current id/name; deleted actors become null, with resource IDs preserved.
+
+Users management: baseline Admin has `users.view`, `users.create`, `users.update`, and `users.reset-password`. Editor/Viewer have none of these; every managed write also requires `users.view` plus auth/verified. No unrestricted Admin bypass, force-verification endpoint, or user-management delete endpoint exists. Deactivation replaces deletion in the management UI.
 
 Inactive accounts cannot log in; any existing web session is invalidated on the next request. Deactivation clears remember token and removes target database sessions when that driver is used. Managed self deactivation/Admin demotion/email replacement are rejected. The last active **verified** Admin cannot be deactivated/demoted, change email, or delete their profile without another active verified Admin. Transactions lock the baseline Admin role before these mutations; SQLite is verified, cross-database/race coverage remains pending. Operators using direct SQL/CLI remain responsible for maintaining this invariant.
 
-New Users accounts have undisclosed random passwords and unverified email. Admin explicitly sends a broker password-reset link (throttled endpoint); the user chooses a password, logs in, then follows the normal verification flow. Email edits clear verification. This never marks inbox ownership verified. Baseline-role seeding now creates 9 permissions/15 role grants; rerunning synchronizes baseline grants deliberately.
+New Users accounts have undisclosed random passwords and unverified email. Admin explicitly sends a broker password-reset link (throttled endpoint); the user chooses a password, logs in, then follows the normal verification flow. Email edits clear verification. This never marks inbox ownership verified. Rerunning baseline-role seeding synchronizes baseline grants deliberately.
 
 Laravel Fortify handles email/password login, logout, password reset, password confirmation, and email verification. Public registration is disabled.
 
@@ -29,6 +31,13 @@ Server-side authorization uses `spatie/laravel-permission` 8.3.0 with the `web` 
 | projects.create | Yes | Yes | No |
 | projects.update | Yes | Yes | No |
 | projects.delete | Yes | No | No |
+| users.view | Yes | No | No |
+| users.create | Yes | No | No |
+| users.update | Yes | No | No |
+| users.reset-password | Yes | No | No |
+| activity.view | Yes | No | No |
+| settings.view | Yes | No | No |
+| settings.update | Yes | No | No |
 
 The Project module now has production resource endpoints/model and an auto-discovered `ProjectPolicy`. Index/detail require `projects.view`; create/edit/update/delete require view plus the corresponding write permission. All routes also require authenticated, verified users. Projects belong to a shared internal workspace, with no implicit owner/tenant restriction. `ProjectTest` checks the actual endpoints; older isolated permission-boundary tests remain as baseline contract tests.
 
@@ -79,7 +88,7 @@ For a trusted operator with shell access, the package provides:
 php artisan permission:assign-role Viewer USER_ID web --no-interaction
 ```
 
-Replace `USER_ID` with an existing user's numeric ID and use a seeded role. This command ADDS a role; it does not replace existing roles or downgrade an Admin. Multiple roles combine their granted permissions. Account creation for nonadmins, role replacement/revocation workflows, and user-management UI are not yet implemented. Do not use raw database pivot edits as an administrative shortcut.
+Replace `USER_ID` with an existing user's numeric ID and use a seeded role. This command ADDS a role; it does not replace existing roles or downgrade an Admin. Multiple roles combine their granted permissions. For day-to-day account creation, single-role updates, deactivation, and password-reset links, use the `/users` management UI as an Admin. Custom role/permission management UI and managed user deletion are not implemented. Do not use raw database pivot edits as an administrative shortcut.
 
 ## Frontend contract
 

@@ -4,7 +4,7 @@ Original reusable dashboard foundation. Installed baseline: Laravel 13, PHP 8.3,
 
 ## Implemented scope
 
-Closed registration; email/password authentication, reset/verification, profile/security settings; Admin/Editor/Viewer permissions; responsive sidebar shell; light/dark/system appearance; Indonesian/English browser preferences; error pages; shared-workspace Project CRUD with server-side table queries. No tenancy, charts, soft deletion, account/role-management UI, or production demo accounts.
+Closed registration; email/password authentication, reset/verification, profile/security settings; Admin/Editor/Viewer permissions; responsive sidebar shell with `Ctrl/Cmd+K` search and theme customizer; light/dark/system appearance and Indonesian/English preferences; error pages; shared-workspace Project CRUD with server-side table queries; user management (create/edit/deactivate/reset-password link); read-only activity log; per-user database notifications inbox; application settings (branding, support contacts, theme/locale defaults with revision locking); Help & Support; and Documentation. No tenancy, charts, soft deletion, custom role-management UI, user deletion UI, or production demo accounts.
 
 ## Directory map and request flow
 
@@ -12,18 +12,19 @@ Closed registration; email/password authentication, reset/verification, profile/
 | --- | --- |
 | `routes/web.php`, `routes/settings.php` | Web routes and middleware boundaries |
 | `app/Http/Controllers/`, `app/Http/Requests/` | Responses, validation, authorization |
+| `app/Actions/`, `app/Notifications/` | User/settings/activity workflows and database notifications |
 | `app/Models/`, `app/Policies/` | Persistence and resource permissions |
-| `app/Http/Middleware/` | Safe shared Inertia props and preferences |
+| `app/Http/Middleware/` | Active-user guard, locale/appearance, safe shared Inertia props |
 | `app/Console/Commands/` | Interactive administrator provisioning |
 | `config/jiro.php`, `database/seeders/` | Branding, locales, baseline roles/permissions |
 | `resources/js/pages/`, `layouts/`, `components/` | Typed page UI, shell, reusable primitives |
 | `resources/js/lib/`, `hooks/`, `types/` | Navigation/translations, theme/flash logic, contracts |
 | `resources/css/app.css`, `public/jiro-icon.svg` | Semantic styling and original brand icon |
-| `lang/`, `tests/Feature/` | Backend translations and isolated regression tests |
+| `lang/`, `tests/Feature/`, `tests/Browser/` | Backend translations, isolated regression tests, guest smoke check |
 
-Browser → Laravel auth/verification → validated query/request and policy → Eloquent → Inertia response → React page. UI action visibility is not authorization. Project routes use Wayfinder-generated functions in ignored `resources/js/routes/`; build generates these files. Do not edit generated route/action files.
+Browser → Laravel auth/verification → validated query/request and policy → Eloquent → Inertia response → React page. UI action visibility is not authorization. Routes use Wayfinder-generated functions in ignored `resources/js/routes/`; build generates these files. Do not edit generated route/action files.
 
-SQLite is the verified local database. Theme is browser-local; locale uses an encrypted cookie/session, not an account setting. SSR is disabled by default; the shipped build does not require a Node SSR runtime. Notifications use log mail locally. Tests use isolated SQLite and skip Vite rendering; browser/build checks verify assets separately.
+SQLite is the verified local database. Application Settings persist default branding, support info, locale, and theme values in `workspace_settings`. Browser theme choices override defaults via local storage/cookie; locale uses an encrypted cookie/session, not an account setting. SSR is disabled by default; the shipped build does not require a Node SSR runtime. Auth notifications use log mail locally; workspace activity notifications use the synchronous database channel. Tests use isolated SQLite and skip Vite rendering; browser/build checks verify assets separately.
 
 ## Reuse and release boundaries
 

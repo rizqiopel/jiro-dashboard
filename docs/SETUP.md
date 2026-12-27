@@ -72,7 +72,7 @@ Visit http://127.0.0.1:8000/login. In a second terminal use `npm run dev` when e
 
 ### Laravel Boost / OpenCode
 
-Laravel Boost is installed with development dependencies. `opencode.json` connects the local `laravel-boost` MCP server using `php artisan boost:mcp` from the project root. `boost.json` identifies OpenCode as the project's integration target. The connection was verified in the development session with `application-info`.
+Laravel Boost is installed with development dependencies. Local, gitignored `opencode.json` and `boost.json` files (not committed to this repository) connect OpenCode to the `laravel-boost` MCP server using `php artisan boost:mcp` from the project root and identify OpenCode as the integration target.
 
 After a fresh setup, open OpenCode in this project and inspect `/mcps` if tools are unavailable. PHP must be accessible to the OpenCode service. Run `php artisan boost:install --guidelines --no-interaction` to regenerate guidelines when needed; it preserves project instructions above the generated block. Do not regenerate MCP settings with the current Boost installer without reviewing them: its installed OpenCode adapter uses the older config shape, whereas this project uses V2 `mcp.servers`.
 
@@ -94,7 +94,7 @@ SSR is off by default (`INERTIA_SSR_ENABLED=false`); normal startup needs no SSR
 
 See `DESIGN_SYSTEM.md`, `ADDING_MODULES.md`, and `DEPLOYMENT.md` for customization/removal/deployment. Latest source-only verification includes every System migration, setup rerun preserving env/key, no automatic accounts/demo data, full checks and cached no-dev runtime/browser Settings write. GitHub Actions runs the suite on Ubuntu; non-SQLite databases remain unverified. Temporary QA copies/accounts are not template defaults.
 
-Existing installations upgrading to Phase 4 must run `php artisan migrate --no-interaction` and `npm run build`. The migration adds the Project table without resetting existing users/roles. Open `/projects` from the sidebar after signing in. There is no automatic demo-data seeder.
+Older installations that predate the Project module must run `php artisan migrate --no-interaction` and `npm run build`. The migration adds the `projects` table without resetting existing users/roles. Open `/projects` from the sidebar after signing in. There is no automatic demo-data seeder.
 
 ### Reference module extension pattern
 
