@@ -16,7 +16,7 @@ class ActivityLogController extends Controller
     {
         $validator = validator($request->query(), [
             'event' => ['nullable', 'string', Rule::in(RecordActivity::EVENTS)],
-            'subject_type' => ['nullable', 'string', Rule::in(['project', 'user', 'settings'])],
+            'subject_type' => ['nullable', 'string', Rule::in(['project', 'user', 'role', 'settings'])],
             'subject_id' => ['nullable', 'integer', 'min:1'],
             'page' => ['sometimes', 'integer', 'min:1', 'max:1000000'],
         ]);

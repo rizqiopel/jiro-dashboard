@@ -18,7 +18,7 @@ class StoreManagedUserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')],
-            'role' => ['required', 'string', Rule::in(array_keys(config('jiro.roles')))],
+            'role' => ['required', 'string', Rule::exists('roles', 'name')->where('guard_name', 'web')],
             'is_active' => ['required', 'boolean'],
         ];
     }

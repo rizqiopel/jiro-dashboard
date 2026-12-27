@@ -6,13 +6,17 @@ import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { TwoFactorSettings } from '@/components/two-factor-settings';
 import { edit } from '@/routes/security';
 import { useI18n } from '@/lib/i18n';
 
 // oxfmt-ignore
 type Props = {
     passwordRules: string;
-} ;
+    canManageTwoFactor?: boolean;
+    twoFactorEnabled?: boolean;
+    requiresConfirmation?: boolean;
+};
 
 export default function Security(props: Props) {
     const { t } = useI18n();
@@ -121,6 +125,15 @@ export default function Security(props: Props) {
                         </>
                     )}
                 </Form>
+
+                {props.canManageTwoFactor && (
+                    <TwoFactorSettings
+                        twoFactorEnabled={Boolean(props.twoFactorEnabled)}
+                        requiresConfirmation={Boolean(
+                            props.requiresConfirmation,
+                        )}
+                    />
+                )}
             </div>
         </>
     );

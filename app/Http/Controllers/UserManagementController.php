@@ -17,15 +17,17 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Spatie\Permission\Models\Role;
 
 class UserManagementController extends Controller
 {
     public function index(Request $request): Response|RedirectResponse
     {
         Gate::authorize('users.view');
+        $availableRoles = $this->availableRoles();
         $validator = validator($request->query(), [
             'search' => ['nullable', 'string', 'max:200'],
-            'role' => ['nullable', 'string', Rule::in(array_keys(config('jiro.roles')))],
+            'role' => ['nullable', 'string', Rule::in($availableRoles)],
             'status' => ['nullable', 'string', Rule::in(['active', 'inactive'])],
             'page' => ['sometimes', 'integer', 'min:1', 'max:1000000'],
         ]);
@@ -50,7 +52,7 @@ class UserManagementController extends Controller
             return to_route('users.index', [...$filters, 'page' => $users->lastPage()]);
         }
 
-        return Inertia::render('users/index', ['users' => $users, 'filters' => $filters, 'roles' => array_keys(config('jiro.roles')), 'can' => [
+        return Inertia::render('users/index', ['users' => $users, 'filters' => $filters, 'roles' => $availableRoles, 'can' => [
             'create' => Gate::allows('users.create'), 'update' => Gate::allows('users.update'), 'reset' => Gate::allows('users.reset-password'),
         ]]);
     }
@@ -60,7 +62,7 @@ class UserManagementController extends Controller
         Gate::authorize('users.view');
         Gate::authorize('users.create');
 
-        return Inertia::render('users/create', ['roles' => array_keys(config('jiro.roles'))]);
+        return Inertia::render('users/create', ['roles' => $this->availableRoles()]);
     }
 
     public function store(StoreManagedUserRequest $request): RedirectResponse
@@ -85,7 +87,7 @@ class UserManagementController extends Controller
         Gate::authorize('users.view');
         Gate::authorize('users.update');
 
-        return Inertia::render('users/edit', ['managedUser' => $managedUser->only(['id', 'name', 'email', 'is_active', 'email_verified_at']), 'assignedRoles' => $managedUser->getRoleNames(), 'roles' => array_keys(config('jiro.roles'))]);
+        return Inertia::render('users/edit', ['managedUser' => $managedUser->only(['id', 'name', 'email', 'is_active', 'email_verified_at']), 'assignedRoles' => $managedUser->getRoleNames(), 'roles' => $this->availableRoles()]);
     }
 
     public function update(UpdateManagedUserRequest $request, User $managedUser): RedirectResponse
@@ -108,5 +110,18 @@ class UserManagementController extends Controller
         Inertia::flash('toast', ['type' => $status === Password::ResetLinkSent ? 'success' : 'error', 'message' => __($status)]);
 
         return back();
+    }
+
+    /** @return list<string> */
+    private function availableRoles(): array
+    {
+        /** @var list<string> $roles */
+        $roles = Role::query()
+            ->where('guard_name', 'web')
+            ->orderBy('name')
+            ->pluck('name')
+            ->all();
+
+        return $roles;
     }
 }

@@ -283,6 +283,79 @@ const indonesian = {
     'Temporarily unavailable': 'Sementara tidak tersedia',
     'Go to dashboard': 'Buka dashboard',
     'Go to login': 'Buka halaman masuk',
+    'Total projects': 'Total proyek',
+    'Total users': 'Total pengguna',
+    'Unread notifications': 'Notifikasi belum dibaca',
+    'Recent projects': 'Proyek terbaru',
+    'Recent activity': 'Aktivitas terbaru',
+    'View all': 'Lihat semua',
+    'View inbox': 'Buka inbox',
+    'All caught up.': 'Semua sudah dibaca.',
+    'No projects yet.': 'Belum ada proyek.',
+    'Create your first project': 'Buat proyek pertama',
+    active: 'aktif',
+    archived: 'diarsipkan',
+    inactive: 'nonaktif',
+    unverified: 'belum terverifikasi',
+    Updated: 'Diperbarui',
+    'Two-factor authentication': 'Autentikasi dua faktor',
+    'Confirm your identity to finish signing in.':
+        'Konfirmasi identitas Anda untuk menyelesaikan proses masuk.',
+    'Add an extra layer of security to your account using an authenticator app.':
+        'Tambahkan lapisan keamanan ekstra menggunakan aplikasi autentikator.',
+    Enabled: 'Aktif',
+    Disabled: 'Nonaktif',
+    'Enable 2FA': 'Aktifkan 2FA',
+    'Disable 2FA': 'Nonaktifkan 2FA',
+    'Confirm setup': 'Konfirmasi pengaturan',
+    'Setup key': 'Kunci pengaturan',
+    Copy: 'Salin',
+    'Copy all codes': 'Salin semua kode',
+    'Scan the QR code with your authenticator app, then enter the 6-digit code to confirm setup.':
+        'Pindai kode QR dengan aplikasi autentikator, lalu masukkan kode 6 digit untuk mengonfirmasi.',
+    'Authentication code': 'Kode autentikasi',
+    'Recovery code': 'Kode pemulihan',
+    'Use a recovery code': 'Gunakan kode pemulihan',
+    'Use an authentication code': 'Gunakan kode autentikasi',
+    'Enter the 6-digit verification code from your authenticator app.':
+        'Masukkan kode verifikasi 6 digit dari aplikasi autentikator Anda.',
+    'Enter one of your emergency recovery codes to access your account.':
+        'Masukkan salah satu kode pemulihan darurat untuk mengakses akun Anda.',
+    Verify: 'Verifikasi',
+    'Show recovery codes': 'Tampilkan kode pemulihan',
+    'Hide recovery codes': 'Sembunyikan kode pemulihan',
+    'Regenerate recovery codes': 'Buat ulang kode pemulihan',
+    'Store these recovery codes in a safe place. Each code can only be used once.':
+        'Simpan kode pemulihan ini di tempat yang aman. Setiap kode hanya dapat digunakan satu kali.',
+    'Could not load two-factor setup details.':
+        'Gagal memuat detail pengaturan dua faktor.',
+    'Could not load recovery codes.': 'Gagal memuat kode pemulihan.',
+    Roles: 'Role',
+    'Roles & Permissions': 'Role & Permission',
+    'Role name': 'Nama role',
+    Permissions: 'Permission',
+    Type: 'Tipe',
+    Baseline: 'Bawaan',
+    Custom: 'Kustom',
+    Required: 'Wajib',
+    'Create role': 'Tambah role',
+    'Edit role': 'Edit role',
+    'Delete role': 'Hapus role',
+    'Delete role?': 'Hapus role?',
+    'Create a custom role and choose its allowed permissions.':
+        'Buat role kustom dan pilih permission yang diizinkan.',
+    'Update permissions assigned to this role.':
+        'Perbarui permission yang diberikan pada role ini.',
+    'Manage role permissions. Rerunning the baseline seeder synchronizes Admin, Editor, and Viewer grants.':
+        'Kelola permission role. Menjalankan ulang seeder bawaan akan menyinkronkan izin Admin, Editor, dan Viewer.',
+    'Baseline roles cannot be renamed.':
+        'Role bawaan tidak dapat diganti namanya.',
+    'The Admin role must keep core access permissions.':
+        'Role Admin wajib mempertahankan permission akses inti.',
+    'Reassign users before deleting this role.':
+        'Pindahkan pengguna sebelum menghapus role ini.',
+    'This permanently removes the custom role. This cannot be undone.':
+        'Role kustom akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.',
 } as const;
 
 export type Locale = 'id' | 'en';

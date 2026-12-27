@@ -64,7 +64,7 @@ class CreateAdminTest extends TestCase
     {
         $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create(['email' => 'Existing@example.com']);
-        $original = $user->getAttributes();
+        $original = $user->fresh()->getAttributes();
 
         $this->artisan('jiro:create-admin', ['--name' => 'Replacement', '--email' => 'existing@example.com'])
             ->expectsOutput('An account with this email already exists. No account was changed.')

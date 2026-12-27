@@ -1,5 +1,6 @@
 import {
     Folder,
+    KeyRound,
     LayoutDashboard,
     Palette,
     ShieldCheck,
@@ -11,6 +12,7 @@ import {
     Settings,
 } from 'lucide-react';
 import { index as projects } from '@/routes/projects';
+import { index as roles } from '@/routes/roles';
 import { index as users } from '@/routes/users';
 import { index as activity } from '@/routes/activity';
 import { index as notifications } from '@/routes/notifications';
@@ -72,6 +74,13 @@ export const systemNavigation: NavigationEntry[] = [
         href: users(),
         icon: UserRound,
         permission: 'users.view',
+        verified: true,
+    },
+    {
+        title: 'Roles & Permissions',
+        href: roles(),
+        icon: KeyRound,
+        permission: 'roles.view',
         verified: true,
     },
     { title: 'Help & Support', href: help(), icon: CircleHelp, verified: true },

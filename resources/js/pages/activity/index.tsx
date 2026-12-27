@@ -135,6 +135,7 @@ export default function ActivityLog({
                         <option value="">{t('All resources')}</option>
                         <option value="project">{t('Projects')}</option>
                         <option value="user">{t('Users')}</option>
+                        <option value="role">{t('Roles')}</option>
                         <option value="settings">
                             {t('Application Settings')}
                         </option>

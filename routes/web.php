@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\ApplicationSettingsController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,12 +24,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('notifications/{notification}/read', [NotificationController::class, 'read'])->whereUuid('notification')->name('notifications.read');
     Route::delete('notifications/{notification}', [NotificationController::class, 'destroy'])->whereUuid('notification')->name('notifications.destroy');
     Route::get('activity-log', [ActivityLogController::class, 'index'])->middleware('can:activity.view')->name('activity.index');
+    Route::resource('roles', RoleManagementController::class)->except(['show']);
     Route::resource('users', UserManagementController::class)->only(['index', 'create', 'store', 'edit', 'update'])->parameters(['users' => 'managedUser']);
     Route::post('users/{managedUser}/reset-password', [UserManagementController::class, 'resetPassword'])->middleware('throttle:10,1')->name('users.reset-password');
     Route::inertia('documentation', 'documentation')->name('documentation');
     Route::inertia('help', 'help')->name('help');
     Route::resource('projects', ProjectController::class);
-    Route::inertia('dashboard', 'dashboard')
+    Route::get('dashboard', DashboardController::class)
         ->middleware('can:dashboard.view')
         ->name('dashboard');
 });

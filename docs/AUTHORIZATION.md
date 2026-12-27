@@ -2,7 +2,9 @@
 
 ## Current implementation
 
-Baseline seeding creates **12 permissions and 18 role grants** from `config/jiro.php`.
+Baseline seeding creates **14 permissions and 20 role grants** from `config/jiro.php`.
+
+Role Management: baseline Admin has `roles.view` + `roles.update`. `GET /roles` requires `roles.view`; creating, editing, and deleting roles require both `roles.view` and `roles.update`. Baseline role names (`Admin`, `Editor`, `Viewer`) cannot be renamed or deleted, roles assigned to users cannot be deleted, and `Admin` must keep core access permissions (`dashboard.view`, `users.view`, `users.update`, `roles.view`, `roles.update`). Custom roles created in `/roles` are immediately assignable in `/users`. Role mutations record `role.created`/`role.updated`/`role.deleted` in the Activity Log without sending mass notifications. Rerunning `RolesAndPermissionsSeeder` synchronizes baseline role grants from `config/jiro.php` and leaves custom roles intact.
 
 Application Settings: baseline Admin gets `settings.view` + `settings.update`. `GET` needs `settings.view`, `PUT` requires both with active/auth/verified. Revision conflicts reject stale writes, and the audit log records only changed field names. No role/credential/config changes are exposed. Public branding/defaults/support contacts are guest/auth-shared, not confidential. Default-setting changes do not send mass notifications.
 
@@ -16,7 +18,7 @@ Inactive accounts cannot log in; any existing web session is invalidated on the 
 
 New Users accounts have undisclosed random passwords and unverified email. Admin explicitly sends a broker password-reset link (throttled endpoint); the user chooses a password, logs in, then follows the normal verification flow. Email edits clear verification. This never marks inbox ownership verified. Rerunning baseline-role seeding synchronizes baseline grants deliberately.
 
-Laravel Fortify handles email/password login, logout, password reset, password confirmation, and email verification. Public registration is disabled.
+Laravel Fortify handles email/password login, logout, password reset, password confirmation, email verification, and confirmed two-factor authentication (TOTP with recovery codes, rate-limited at 5/min). Public registration is disabled.
 
 Server-side authorization uses `spatie/laravel-permission` 8.3.0 with the `web` guard and Laravel's built-in `can` middleware/Gate integration. The dashboard requires authentication, verified email, and `dashboard.view`. A verified user without permissions receives 403.
 
@@ -35,6 +37,8 @@ Server-side authorization uses `spatie/laravel-permission` 8.3.0 with the `web` 
 | users.create | Yes | No | No |
 | users.update | Yes | No | No |
 | users.reset-password | Yes | No | No |
+| roles.view | Yes | No | No |
+| roles.update | Yes | No | No |
 | activity.view | Yes | No | No |
 | settings.view | Yes | No | No |
 | settings.update | Yes | No | No |
@@ -88,7 +92,7 @@ For a trusted operator with shell access, the package provides:
 php artisan permission:assign-role Viewer USER_ID web --no-interaction
 ```
 
-Replace `USER_ID` with an existing user's numeric ID and use a seeded role. This command ADDS a role; it does not replace existing roles or downgrade an Admin. Multiple roles combine their granted permissions. For day-to-day account creation, single-role updates, deactivation, and password-reset links, use the `/users` management UI as an Admin. Custom role/permission management UI and managed user deletion are not implemented. Do not use raw database pivot edits as an administrative shortcut.
+Replace `USER_ID` with an existing user's numeric ID and use a seeded role. This command ADDS a role; it does not replace existing roles or downgrade an Admin. Multiple roles combine their granted permissions. For day-to-day account creation, single-role updates, deactivation, and password-reset links, use the `/users` management UI as an Admin. For custom roles and permission assignments, use `/roles`. Managed user deletion is not implemented. Do not use raw database pivot edits as an administrative shortcut.
 
 ## Frontend contract
 

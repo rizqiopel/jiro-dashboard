@@ -43,7 +43,7 @@ class AuthorizationTest extends TestCase
                 ->where('auth.permissions', function (Collection $permissions) use ($allowed): bool {
                     $expected = ['dashboard.view', ...array_map(fn (string $action): string => 'projects.'.$action, $allowed)];
                     if (count($allowed) === 4) {
-                        $expected = [...$expected, 'users.view', 'users.create', 'users.update', 'users.reset-password', 'activity.view', 'settings.view', 'settings.update'];
+                        $expected = [...$expected, 'users.view', 'users.create', 'users.update', 'users.reset-password', 'roles.view', 'roles.update', 'activity.view', 'settings.view', 'settings.update'];
                     }
                     sort($expected);
 
@@ -96,8 +96,8 @@ class AuthorizationTest extends TestCase
         $this->seed(RolesAndPermissionsSeeder::class);
 
         $this->assertSame(3, Role::query()->count());
-        $this->assertSame(12, Permission::query()->count());
+        $this->assertSame(14, Permission::query()->count());
         $this->assertDatabaseCount('users', 0);
-        $this->assertDatabaseCount('role_has_permissions', 18);
+        $this->assertDatabaseCount('role_has_permissions', 20);
     }
 }

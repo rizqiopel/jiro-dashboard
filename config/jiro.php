@@ -18,6 +18,8 @@ return [
             'users.create',
             'users.update',
             'users.reset-password',
+            'roles.view',
+            'roles.update',
             'activity.view',
             'settings.view',
             'settings.update',
