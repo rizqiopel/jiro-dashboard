@@ -35,12 +35,12 @@ export const guides: Guide[] = [
             id: [
                 'Buka ikon lonceng di header atau Sistem → Notifikasi. Badge menghitung notifikasi belum dibaca milik akun Anda. Membuka inbox tidak otomatis menandai dibaca; gunakan Tandai dibaca atau Tandai semua dibaca. Filter Dibaca/Belum dibaca tersimpan di URL. Hapus memerlukan konfirmasi dan hanya menghapus dari inbox Anda.',
                 'Perubahan Project memberi tahu akun aktif terverifikasi yang memiliki izin projects.view, kecuali pelaku perubahan. Pembuatan/perubahan akun dan pengiriman tautan password oleh Admin memberi tahu akun terkait, bukan seluruh pengguna. Notifikasi akun baru dapat dibaca setelah login/verifikasi; notifikasi akun nonaktif tersedia setelah diaktifkan kembali.',
-                'Isi berupa jenis perubahan, ID sumber daya, waktu, dan nama kolom—tanpa password, token, email, atau nilai Project. Badge diperbarui saat navigasi/muat ulang, bukan realtime; gunakan Muat ulang untuk pembaruan dari sesi lain. Tidak ada push, preferensi langganan, atau data historis. Menghapus profil juga menghapus inboxnya.',
+                'Isi berupa jenis perubahan, ID sumber daya, waktu, dan nama kolom, tanpa password, token, email, atau nilai Project. Badge diperbarui saat navigasi/muat ulang, bukan realtime; gunakan Muat ulang untuk pembaruan dari sesi lain. Tidak ada push, preferensi langganan, atau data historis. Menghapus profil juga menghapus inboxnya.',
             ],
             en: [
                 'Open the header bell or System → Notifications. The badge counts your unread notifications. Opening the inbox does not mark them read; use Mark as read or Mark all as read. Read/unread filters stay in the URL. Deletion requires confirmation and affects only your inbox.',
                 'Project changes notify other active verified accounts with projects.view. Administrator account creation/updates and password-link sends notify only the affected account. New-account notifications become accessible after login/verification; inactive accounts can access them after reactivation.',
-                'Content contains event, resource ID, time and changed field names—no passwords, tokens, emails or Project values. Counts refresh on navigation/reload, not in realtime; use Refresh for other-session updates. No push, subscriptions or historical backfill. Profile deletion removes its inbox.',
+                'Content contains event, resource ID, time and changed field names, with no passwords, tokens, emails or Project values. Counts refresh on navigation/reload, not in realtime; use Refresh for other-session updates. No push, subscriptions or historical backfill. Profile deletion removes its inbox.',
             ],
         },
     },
@@ -51,12 +51,12 @@ export const guides: Guide[] = [
         content: {
             id: [
                 'Sistem → Log Aktivitas mencatat pembuatan, perubahan, dan penghapusan Project serta role; pembuatan/perubahan pengguna; perubahan/penghapusan profil; perubahan default aplikasi; pengiriman tautan password oleh Admin yang berhasil; serta event keamanan akun (login, logout, perubahan password, pencabutan sesi lain, dan aktivasi/nonaktivasi 2FA). Pilih peristiwa, jenis sumber daya, atau ID untuk memfilter. Data lama tidak ditambahkan ulang.',
-                'Log menyimpan waktu, ID pelaku/sumber daya, kode peristiwa, dan nama kolom yang berubah—bukan nilainya. Password, token, alamat email, deskripsi Project, dan payload request tidak disalin ke log. Nama pelaku ditampilkan dari akun saat ini; setelah akun dihapus, label Akun dihapus muncul. Log tidak memiliki tombol edit/hapus.',
+                'Log menyimpan waktu, ID pelaku/sumber daya, kode peristiwa, dan nama kolom yang berubah, bukan nilainya. Password, token, alamat email, deskripsi Project, dan payload request tidak disalin ke log. Nama pelaku ditampilkan dari akun saat ini; setelah akun dihapus, label Akun dihapus muncul. Log tidak memiliki tombol edit/hapus.',
                 'Perubahan data dan log disimpan dalam satu transaksi; kegagalan log membatalkan perubahan. Email reset adalah efek eksternal: log dibuat setelah broker melaporkan pengiriman berhasil, bukan bukti penerimaan email. Perubahan lewat CLI/SQL dan tamper-proof/retensi otomatis belum tercakup.',
             ],
             en: [
                 'System → Activity Log records Project and role creation/update/deletion, managed-user creation/update, profile update/deletion, application-settings updates, successful administrator password-link sends, and account security events (login, logout, password updates, revoking other sessions, and 2FA lifecycle). Filter by event, resource type, or ID. Historical actions are not backfilled.',
-                'Records contain time, actor/resource IDs, event codes, and changed field names—not values. Passwords, tokens, email addresses, Project descriptions, and request payloads are not copied. Actor names come from the current account; deleted accounts show a fallback. No edit/delete UI exists.',
+                'Records contain time, actor/resource IDs, event codes, and changed field names, not values. Passwords, tokens, email addresses, Project descriptions, and request payloads are not copied. Actor names come from the current account; deleted accounts show a fallback. No edit/delete UI exists.',
                 'Data changes and audit records share a transaction; audit failure rolls back the mutation. Reset email is external: logging follows broker success, not inbox receipt. CLI/SQL writes, tamper-proof storage, and automatic retention are not covered.',
             ],
         },

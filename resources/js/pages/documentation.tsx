@@ -1,5 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { PageHeader } from '@/components/page-header';
 import { Input } from '@/components/ui/input';
 import { guides } from '@/lib/documentation';
 import { useI18n } from '@/lib/i18n';
@@ -20,15 +21,11 @@ export default function Documentation() {
     return (
         <>
             <Head title={t('Documentation')} />
-            <main className="space-y-6 p-4 sm:p-6 lg:p-8">
-                <header>
-                    <h1 className="text-2xl font-semibold">
-                        {t('Documentation')}
-                    </h1>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        {t('Your guide to the Jiro workspace.')}
-                    </p>
-                </header>
+            <main id="main-content" className="space-y-6 p-4 sm:p-6 lg:p-8">
+                <PageHeader
+                    title={t('Documentation')}
+                    description={t('Your guide to the Jiro workspace.')}
+                />
                 <Input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}

@@ -156,7 +156,7 @@ export function ActiveSessions({ sessions }: { sessions: BrowserSession[] }) {
                                         event.target.value,
                                     )
                                 }
-                                placeholder="Current password"
+                                placeholder={t('Current password')}
                                 required
                             />
                             <InputError

@@ -1,8 +1,10 @@
 import { Link, useForm } from '@inertiajs/react';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
 import { useI18n } from '@/lib/i18n';
 import { index, store, update } from '@/routes/users';
 import type { ManagedUser } from '@/types/managed-user';
@@ -38,7 +40,7 @@ export function ManagedUserForm({
                 )}
             </p>
             {assignedRoles.length > 1 && (
-                <p role="status" className="text-sm text-destructive">
+                <p role="status" className="text-sm text-destructive-text">
                     {t(
                         'Saving replaces all assigned roles with the selected role.',
                     )}
@@ -76,9 +78,9 @@ export function ManagedUserForm({
             </div>
             <div className="grid gap-2">
                 <Label htmlFor="user-role">{t('Role')}</Label>
-                <select
+                <NativeSelect
                     id="user-role"
-                    className="h-10 rounded-md border bg-card px-3 text-sm"
+                    className="h-10 w-full"
                     value={form.data.role}
                     onChange={(event) =>
                         form.setData('role', event.target.value)
@@ -87,14 +89,14 @@ export function ManagedUserForm({
                     {roles.map((role) => (
                         <option key={role}>{role}</option>
                     ))}
-                </select>
+                </NativeSelect>
                 <InputError message={form.errors.role} />
             </div>
             <div className="grid gap-2">
                 <Label htmlFor="user-active">{t('Account status')}</Label>
-                <select
+                <NativeSelect
                     id="user-active"
-                    className="h-10 rounded-md border bg-card px-3 text-sm"
+                    className="h-10 w-full"
                     value={form.data.is_active ? 'active' : 'inactive'}
                     onChange={(event) =>
                         form.setData(
@@ -105,11 +107,12 @@ export function ManagedUserForm({
                 >
                     <option value="active">{t('Active')}</option>
                     <option value="inactive">{t('Inactive')}</option>
-                </select>
+                </NativeSelect>
                 <InputError message={form.errors.is_active} />
             </div>
             <div className="flex gap-3">
                 <Button disabled={form.processing}>
+                    {form.processing && <Spinner />}
                     {t(user ? 'Save changes' : 'Create user')}
                 </Button>
                 <Button variant="outline" asChild>

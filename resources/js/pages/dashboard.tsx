@@ -86,7 +86,10 @@ export default function Dashboard({
     return (
         <>
             <Head title={t('Overview')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
                 <header className="flex flex-wrap items-end justify-between gap-4">
                     <div className="min-w-0 space-y-2">
                         <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">

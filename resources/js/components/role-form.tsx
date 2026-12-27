@@ -86,7 +86,7 @@ export function RoleForm({
                     onChange={(event) =>
                         form.setData('name', event.target.value)
                     }
-                    placeholder="Auditor"
+                    placeholder={t('Role name')}
                     className={isBaseline ? 'bg-muted/60' : undefined}
                 />
                 {isBaseline && (

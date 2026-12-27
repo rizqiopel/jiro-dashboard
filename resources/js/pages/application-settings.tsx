@@ -1,5 +1,7 @@
 import { Head, useForm } from '@inertiajs/react';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
+import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -83,17 +85,16 @@ export default function ApplicationSettings({
     return (
         <>
             <Head title={t('Application Settings')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header>
-                    <h1 className="text-2xl font-semibold">
-                        {t('Application Settings')}
-                    </h1>
-                    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                        {t(
-                            'Workspace defaults apply only when a browser has no saved preference.',
-                        )}
-                    </p>
-                </header>
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Application Settings')}
+                    description={t(
+                        'Workspace defaults apply only when a browser has no saved preference.',
+                    )}
+                />
                 <form
                     className="max-w-3xl space-y-6 rounded-xl border bg-card p-5 sm:p-6"
                     onSubmit={(event) => {
@@ -140,9 +141,9 @@ export default function ApplicationSettings({
                                     <Label htmlFor={`setting-${field.key}`}>
                                         {t(field.title)}
                                     </Label>
-                                    <select
+                                    <NativeSelect
                                         id={`setting-${field.key}`}
-                                        className="h-10 w-full rounded-md border bg-card px-3 text-sm"
+                                        className="h-10 w-full"
                                         value={form.data[field.key]}
                                         onChange={(event) =>
                                             form.setData(
@@ -163,7 +164,7 @@ export default function ApplicationSettings({
                                                         )}
                                             </option>
                                         ))}
-                                    </select>
+                                    </NativeSelect>
                                     <InputError
                                         message={form.errors[field.key]}
                                     />

@@ -367,6 +367,43 @@ const indonesian = {
     'Sign out other browser sessions': 'Keluar dari sesi browser lain',
     'Enter your current password to confirm signing out of your other browser sessions across all devices.':
         'Masukkan password saat ini untuk mengonfirmasi keluar dari seluruh sesi browser di perangkat lain.',
+    'Skip to main content': 'Loncat ke konten utama',
+    'Go back': 'Kembali',
+    Pages: 'Halaman',
+    'A clean foundation for your internal workspace':
+        'Fondasi bersih untuk ruang kerja internal Anda',
+    'Access is managed by your administrator. Public registration is disabled.':
+        'Akses dikelola oleh administrator Anda. Registrasi publik dinonaktifkan.',
+    'Built-in modules': 'Modul bawaan',
+    'Everything ready out of the box, with no demo clutter or hidden magic.':
+        'Semua siap pakai tanpa data demo fiktif atau konfigurasi tersembunyi.',
+    'Access & Security': 'Akses & Keamanan',
+    'Fortify authentication, email verification, TOTP 2FA with recovery codes, and active browser session management.':
+        'Autentikasi Fortify, verifikasi email, 2FA TOTP dengan kode pemulihan, dan manajemen sesi browser aktif.',
+    'Custom Roles & Permissions': 'Role & Permission Kustom',
+    'Baseline Admin, Editor, and Viewer roles plus a dedicated role builder with server-side policy enforcement.':
+        'Role bawaan Admin, Editor, dan Viewer ditambah pembuat role kustom dengan otorisasi di server.',
+    'Workspace Operations': 'Operasional Ruang Kerja',
+    'Project CRUD, read-only activity log, per-user notification inbox, and database-backed application settings.':
+        'CRUD proyek, log aktivitas read-only, inbox notifikasi per pengguna, dan pengaturan aplikasi berbasis database.',
+    'Bilingual & Themable': 'Dwibahasa & Kustom Tema',
+    'Indonesian and English locales, light/dark/system mode, five accent colors, independent sidebar theme, and corner radius.':
+        'Bahasa Indonesia dan Inggris, mode terang/gelap/sistem, lima warna aksen, tema sidebar terpisah, dan radius sudut.',
+    'Server-enforced roles and permissions':
+        'Role dan permission ditegakkan di server',
+    'TOTP two-factor and active session control':
+        '2FA TOTP dan kontrol sesi browser aktif',
+    'Audit log and bilingual interface':
+        'Log aktivitas dan antarmuka dwibahasa',
+    'Workspace architecture': 'Arsitektur ruang kerja',
+    'Session security': 'Keamanan sesi',
+    'Audit trail': 'Jejak audit',
+    'Theme tokens': 'Token tema',
+    Enforced: 'Aktif',
+    'Closed registration': 'Registrasi tertutup',
+    'Need access?': 'Butuh akses?',
+    'Contact your administrator.': 'Hubungi administrator Anda.',
+    'Protected workspace': 'Ruang kerja terlindungi',
 } as const;
 
 export type Locale = 'id' | 'en';

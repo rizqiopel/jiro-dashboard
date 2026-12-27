@@ -1,7 +1,12 @@
 import { Head, Link, router, usePage, useForm } from '@inertiajs/react';
+import { Users as UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 import { DataTable, type TableColumn } from '@/components/data-table';
+import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
+import { PageHeader } from '@/components/page-header';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -108,18 +113,27 @@ export default function Users({
             key: 'role',
             header: t('Role'),
             cell: (user) =>
-                user.roles?.map((role) => role.name).join(', ') || '—',
+                user.roles?.map((role) => role.name).join(', ') || '-',
         },
         {
             key: 'active',
             header: t('Status'),
-            cell: (user) => t(user.is_active ? 'Active' : 'Inactive'),
+            cell: (user) => (
+                <Badge variant={user.is_active ? 'success' : 'secondary'}>
+                    {t(user.is_active ? 'Active' : 'Inactive')}
+                </Badge>
+            ),
         },
         {
             key: 'verified',
             header: t('Email verification'),
-            cell: (user) =>
-                t(user.email_verified_at ? 'Verified' : 'Unverified'),
+            cell: (user) => (
+                <Badge
+                    variant={user.email_verified_at ? 'outline' : 'secondary'}
+                >
+                    {t(user.email_verified_at ? 'Verified' : 'Unverified')}
+                </Badge>
+            ),
         },
         {
             key: 'actions',
@@ -144,20 +158,21 @@ export default function Users({
     return (
         <>
             <Head title={t('Users')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header className="flex flex-wrap justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl font-semibold">{t('Users')}</h1>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            {t('Manage user accounts and access.')}
-                        </p>
-                    </div>
-                    {can.create && (
-                        <Button asChild>
-                            <Link href={create()}>{t('Create user')}</Link>
-                        </Button>
-                    )}
-                </header>
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Users')}
+                    description={t('Manage user accounts and access.')}
+                    actions={
+                        can.create && (
+                            <Button asChild>
+                                <Link href={create()}>{t('Create user')}</Link>
+                            </Button>
+                        )
+                    }
+                />
                 <form
                     className="flex flex-wrap gap-3"
                     onSubmit={(event) => {
@@ -176,9 +191,8 @@ export default function Users({
                     <Button variant="outline" disabled={pending}>
                         {t('Search')}
                     </Button>
-                    <select
+                    <NativeSelect
                         aria-label={t('Role')}
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                         disabled={pending}
                         value={filters.role}
                         onChange={(event) =>
@@ -189,10 +203,9 @@ export default function Users({
                         {roles.map((role) => (
                             <option key={role}>{role}</option>
                         ))}
-                    </select>
-                    <select
+                    </NativeSelect>
+                    <NativeSelect
                         aria-label={t('Account status')}
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                         disabled={pending}
                         value={filters.status}
                         onChange={(event) =>
@@ -202,7 +215,7 @@ export default function Users({
                         <option value="">{t('All statuses')}</option>
                         <option value="active">{t('Active')}</option>
                         <option value="inactive">{t('Inactive')}</option>
-                    </select>
+                    </NativeSelect>
                     <Button
                         type="button"
                         variant="ghost"
@@ -222,9 +235,22 @@ export default function Users({
                     caption={t('Users')}
                     onNavigate={visit}
                     empty={
-                        <p className="text-sm text-muted-foreground">
-                            {t('No users found.')}
-                        </p>
+                        <EmptyState
+                            icon={UsersIcon}
+                            title={t('No users found.')}
+                            action={
+                                filters.search ||
+                                filters.role ||
+                                filters.status ? (
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => visit(index().url)}
+                                    >
+                                        {t('Reset filters')}
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
                     }
                 />
             </main>

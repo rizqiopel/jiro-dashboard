@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 import type { Paginated } from '@/types/project';
 
 export type TableColumn<T> = {
@@ -32,7 +33,10 @@ export function DataTable<T extends { id: number | string }>({
             <div
                 role="status"
                 aria-live="polite"
-                className="flex h-5 items-center gap-2 text-xs text-muted-foreground"
+                className={cn(
+                    'flex items-center gap-2 text-xs text-muted-foreground transition-opacity',
+                    pending ? 'h-5 opacity-100' : 'sr-only',
+                )}
             >
                 {pending && (
                     <>
@@ -42,7 +46,12 @@ export function DataTable<T extends { id: number | string }>({
                 )}
             </div>
             <div className="overflow-x-auto rounded-xl border bg-card">
-                <table className="w-full min-w-[640px] text-sm">
+                <table
+                    className={cn(
+                        'w-full min-w-[640px] text-sm transition-opacity',
+                        pending && 'opacity-60',
+                    )}
+                >
                     <caption className="sr-only">{caption}</caption>
                     <thead className="border-b bg-muted/50">
                         <tr>
@@ -51,7 +60,7 @@ export function DataTable<T extends { id: number | string }>({
                                     key={column.key}
                                     scope="col"
                                     aria-sort={column.sortDirection}
-                                    className="px-4 py-3 text-left font-medium"
+                                    className="px-4 py-3 text-left font-medium text-foreground"
                                 >
                                     {column.header}
                                 </th>
@@ -62,8 +71,8 @@ export function DataTable<T extends { id: number | string }>({
                         {rows.data.map((row) => (
                             <tr
                                 key={row.id}
-                                className="border-b last:border-0 hover:bg-muted/30"
-                                data-project-id={row.id}
+                                className="border-b last:border-0 hover:bg-muted/40"
+                                data-row-id={row.id}
                             >
                                 {columns.map((column) => (
                                     <td
@@ -77,9 +86,7 @@ export function DataTable<T extends { id: number | string }>({
                         ))}
                     </tbody>
                 </table>
-                {!rows.data.length && (
-                    <div className="p-10 text-center">{empty}</div>
-                )}
+                {!rows.data.length && empty}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                 <p className="text-muted-foreground">

@@ -41,7 +41,7 @@ export function NavMain({
         <SidebarGroup className="px-2 py-0">
             <SidebarGroupLabel
                 asChild
-                className="mb-2 text-[11px] font-semibold tracking-widest text-sidebar-foreground/55 uppercase"
+                className="mb-2 text-[11px] font-semibold tracking-widest text-sidebar-muted-foreground uppercase"
             >
                 <button
                     type="button"
@@ -76,7 +76,7 @@ export function NavMain({
                             asChild
                             isActive={isCurrentUrl(item.href)}
                             tooltip={{ children: translate(item.title) }}
-                            className="h-10 rounded-lg text-sidebar-foreground/75 data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground"
+                            className="h-10 rounded-lg text-sidebar-foreground/90 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[active=true]:ring-1 data-[active=true]:ring-sidebar-primary/25"
                         >
                             <Link
                                 href={item.href}

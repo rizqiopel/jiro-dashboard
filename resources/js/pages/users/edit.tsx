@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { ManagedUserForm } from '@/components/managed-user-form';
+import { PageHeader } from '@/components/page-header';
 import { useI18n } from '@/lib/i18n';
 import { index } from '@/routes/users';
 import type { ManagedUser } from '@/types/managed-user';
@@ -17,8 +18,13 @@ export default function EditUser({
     return (
         <>
             <Head title={t('Edit user')} />
-            <main className="space-y-6 p-4 sm:p-6 lg:p-8">
-                <h1 className="text-2xl font-semibold">{t('Edit user')}</h1>
+            <main id="main-content" className="space-y-6 p-4 sm:p-6 lg:p-8">
+                <PageHeader
+                    title={t('Edit user')}
+                    description={
+                        <span className="break-words">{managedUser.name}</span>
+                    }
+                />
                 <ManagedUserForm
                     user={managedUser}
                     roles={roles}

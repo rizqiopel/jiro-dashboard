@@ -30,8 +30,6 @@ export default function Profile({
         <>
             <Head title={t('Profile settings')} />
 
-            <h1 className="sr-only">{t('Profile settings')}</h1>
-
             <div className="space-y-6">
                 <Heading
                     variant="small"
@@ -109,7 +107,7 @@ export default function Profile({
 
                                         {status ===
                                             'verification-link-sent' && (
-                                            <div className="mt-2 text-sm font-medium text-green-600">
+                                            <div className="mt-2 text-sm font-medium text-success-text">
                                                 {t(
                                                     'A new verification link has been sent to your email address.',
                                                 )}

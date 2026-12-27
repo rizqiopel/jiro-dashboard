@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import InputError from '@/components/input-error';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -55,27 +56,26 @@ export default function RolesIndex({
     return (
         <>
             <Head title={t('Roles & Permissions')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header className="flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl font-semibold">
-                            {t('Roles & Permissions')}
-                        </h1>
-                        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                            {t(
-                                'Manage role permissions. Rerunning the baseline seeder synchronizes Admin, Editor, and Viewer grants.',
-                            )}
-                        </p>
-                    </div>
-                    {can.update && (
-                        <Button asChild>
-                            <Link href={create()}>
-                                <Plus className="size-4" />
-                                {t('Create role')}
-                            </Link>
-                        </Button>
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Roles & Permissions')}
+                    description={t(
+                        'Manage role permissions. Rerunning the baseline seeder synchronizes Admin, Editor, and Viewer grants.',
                     )}
-                </header>
+                    actions={
+                        can.update && (
+                            <Button asChild>
+                                <Link href={create()}>
+                                    <Plus className="size-4" />
+                                    {t('Create role')}
+                                </Link>
+                            </Button>
+                        )
+                    }
+                />
 
                 {errors.role && <InputError message={String(errors.role)} />}
 
@@ -166,7 +166,7 @@ export default function RolesIndex({
                                                     )
                                                 ) : (
                                                     <span className="text-xs text-muted-foreground">
-                                                        —
+                                                        -
                                                     </span>
                                                 )}
                                             </div>
@@ -209,7 +209,7 @@ export default function RolesIndex({
                                                                 )
                                                             }
                                                         >
-                                                            <Trash2 className="size-3.5 text-destructive" />
+                                                            <Trash2 className="size-3.5 text-destructive-text" />
                                                             <span className="sr-only">
                                                                 {t(
                                                                     'Delete role',

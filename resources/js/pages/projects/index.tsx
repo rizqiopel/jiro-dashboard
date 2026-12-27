@@ -1,9 +1,20 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { ArrowDown, ArrowUp, Plus, Search } from 'lucide-react';
+import {
+    ArrowDown,
+    ArrowUp,
+    ArrowUpDown,
+    Folder,
+    Plus,
+    Search,
+} from 'lucide-react';
 import { useState } from 'react';
 import { DataTable, type TableColumn } from '@/components/data-table';
 import { DeleteProject } from '@/components/delete-project';
+import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
+import { PageHeader } from '@/components/page-header';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useI18n } from '@/lib/i18n';
@@ -47,15 +58,18 @@ export default function Projects({ projects, filters, can }: Props) {
                             : 'asc',
                 })
             }
-            className="flex items-center gap-2"
+            className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-primary"
         >
             {title}
-            {filters.sort === key &&
-                (filters.direction === 'asc' ? (
-                    <ArrowUp className="size-3" />
+            {filters.sort === key ? (
+                filters.direction === 'asc' ? (
+                    <ArrowUp className="size-3.5 text-primary" />
                 ) : (
-                    <ArrowDown className="size-3" />
-                ))}
+                    <ArrowDown className="size-3.5 text-primary" />
+                )
+            ) : (
+                <ArrowUpDown className="size-3.5 text-muted-foreground/70" />
+            )}
         </button>
     );
     const columns: TableColumn<Project>[] = [
@@ -87,9 +101,13 @@ export default function Projects({ projects, filters, can }: Props) {
                         : 'descending'
                     : 'none',
             cell: (project) => (
-                <span className="rounded-md bg-muted px-2 py-1 text-xs">
+                <Badge
+                    variant={
+                        project.status === 'active' ? 'success' : 'secondary'
+                    }
+                >
                     {t(project.status === 'active' ? 'Active' : 'Archived')}
-                </span>
+                </Badge>
             ),
         },
         {
@@ -130,25 +148,24 @@ export default function Projects({ projects, filters, can }: Props) {
     return (
         <>
             <Head title={t('Projects')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl font-semibold">
-                            {t('Projects')}
-                        </h1>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            {t('Manage projects in your shared workspace.')}
-                        </p>
-                    </div>
-                    {can.create && (
-                        <Button asChild>
-                            <Link href={create()}>
-                                <Plus className="size-4" />
-                                {t('Create project')}
-                            </Link>
-                        </Button>
-                    )}
-                </header>
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Projects')}
+                    description={t('Manage projects in your shared workspace.')}
+                    actions={
+                        can.create && (
+                            <Button asChild>
+                                <Link href={create()}>
+                                    <Plus className="size-4" />
+                                    {t('Create project')}
+                                </Link>
+                            </Button>
+                        )
+                    }
+                />
                 <form
                     onSubmit={(event) => {
                         event.preventDefault();
@@ -174,7 +191,7 @@ export default function Projects({ projects, filters, can }: Props) {
                             {t('Search')}
                         </Button>
                     </div>
-                    <select
+                    <NativeSelect
                         aria-label={t('Filter status')}
                         value={filters.status}
                         disabled={pending}
@@ -184,27 +201,25 @@ export default function Projects({ projects, filters, can }: Props) {
                                     .value as ProjectFilters['status'],
                             })
                         }
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                     >
                         <option value="">{t('All statuses')}</option>
                         <option value="active">{t('Active')}</option>
                         <option value="archived">{t('Archived')}</option>
-                    </select>
-                    <select
+                    </NativeSelect>
+                    <NativeSelect
                         aria-label={t('Rows per page')}
                         value={filters.per_page}
                         disabled={pending}
                         onChange={(event) =>
                             filter({ per_page: Number(event.target.value) })
                         }
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                     >
                         {[10, 25, 50].map((value) => (
                             <option key={value} value={value}>
                                 {value} / {t('Page')}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                     <Button
                         type="button"
                         variant="ghost"
@@ -224,20 +239,38 @@ export default function Projects({ projects, filters, can }: Props) {
                     caption={t('Projects')}
                     onNavigate={visit}
                     empty={
-                        <div className="space-y-2">
-                            <h2 className="font-medium">
-                                {t('No projects found')}
-                            </h2>
-                            <p className="text-sm text-muted-foreground">
-                                {t(
-                                    projects.total === 0 &&
-                                        !filters.search &&
-                                        !filters.status
-                                        ? 'Create your first project to get started.'
-                                        : 'Try changing your filters or going to the previous page.',
-                                )}
-                            </p>
-                        </div>
+                        <EmptyState
+                            icon={Folder}
+                            title={t('No projects found')}
+                            description={t(
+                                projects.total === 0 &&
+                                    !filters.search &&
+                                    !filters.status
+                                    ? 'Create your first project to get started.'
+                                    : 'Try changing your filters or going to the previous page.',
+                            )}
+                            action={
+                                projects.total === 0 &&
+                                !filters.search &&
+                                !filters.status ? (
+                                    can.create ? (
+                                        <Button asChild>
+                                            <Link href={create()}>
+                                                <Plus className="size-4" />
+                                                {t('Create project')}
+                                            </Link>
+                                        </Button>
+                                    ) : undefined
+                                ) : (
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => visit(index().url)}
+                                    >
+                                        {t('Reset filters')}
+                                    </Button>
+                                )
+                            }
+                        />
                     }
                 />
             </main>

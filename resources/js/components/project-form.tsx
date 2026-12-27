@@ -1,6 +1,7 @@
 import { Link, useForm } from '@inertiajs/react';
 import { useRef } from 'react';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -76,7 +77,7 @@ export function ProjectForm({ project }: { project?: Project }) {
                     }
                     maxLength={5000}
                     rows={5}
-                    className="w-full resize-y rounded-md border border-input bg-transparent px-3 py-2 text-sm"
+                    className="w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                     aria-invalid={Boolean(form.errors.description)}
                     aria-describedby={
                         form.errors.description
@@ -91,9 +92,10 @@ export function ProjectForm({ project }: { project?: Project }) {
             </div>
             <div className="grid gap-2">
                 <Label htmlFor="status">{t('Status')}</Label>
-                <select
+                <NativeSelect
                     id="status"
                     name="status"
+                    className="h-10 w-full"
                     value={form.data.status}
                     onChange={(event) =>
                         form.setData(
@@ -101,7 +103,6 @@ export function ProjectForm({ project }: { project?: Project }) {
                             event.target.value as Project['status'],
                         )
                     }
-                    className="h-10 rounded-md border border-input bg-card px-3 text-sm"
                     aria-invalid={Boolean(form.errors.status)}
                     aria-describedby={
                         form.errors.status ? 'status-error' : undefined
@@ -109,7 +110,7 @@ export function ProjectForm({ project }: { project?: Project }) {
                 >
                     <option value="active">{t('Active')}</option>
                     <option value="archived">{t('Archived')}</option>
-                </select>
+                </NativeSelect>
                 <InputError id="status-error" message={form.errors.status} />
             </div>
             <div className="flex flex-wrap gap-3">

@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
 import { documentation, help } from '@/routes';
@@ -47,17 +48,13 @@ export default function Help() {
     return (
         <>
             <Head title={t('Help & Support')} />
-            <main className="space-y-6 p-4 sm:p-6 lg:p-8">
-                <header>
-                    <h1 className="text-2xl font-semibold">
-                        {t('Help & Support')}
-                    </h1>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        {t(
-                            'Answers to common questions and safe troubleshooting steps.',
-                        )}
-                    </p>
-                </header>
+            <main id="main-content" className="space-y-6 p-4 sm:p-6 lg:p-8">
+                <PageHeader
+                    title={t('Help & Support')}
+                    description={t(
+                        'Answers to common questions and safe troubleshooting steps.',
+                    )}
+                />
                 <div className="max-w-3xl space-y-3">
                     {questions.map(([question, answer]) => (
                         <details

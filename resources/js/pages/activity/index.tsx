@@ -1,7 +1,12 @@
 import { Head, router, usePage } from '@inertiajs/react';
+import { History } from 'lucide-react';
 import { useState } from 'react';
 import { DataTable, type TableColumn } from '@/components/data-table';
+import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
+import { PageHeader } from '@/components/page-header';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useI18n } from '@/lib/i18n';
@@ -73,7 +78,9 @@ export default function ActivityLog({
             key: 'event',
             header: t('Event'),
             cell: (activity) => (
-                <code className="text-xs">{activity.event}</code>
+                <Badge variant="outline" className="font-mono font-normal">
+                    {activity.event}
+                </Badge>
             ),
         },
         {
@@ -85,23 +92,22 @@ export default function ActivityLog({
         {
             key: 'fields',
             header: t('Changed fields'),
-            cell: (activity) => activity.changed_fields.join(', ') || '—',
+            cell: (activity) => activity.changed_fields.join(', ') || '-',
         },
     ];
     return (
         <>
             <Head title={t('Activity Log')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header>
-                    <h1 className="text-2xl font-semibold">
-                        {t('Activity Log')}
-                    </h1>
-                    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                        {t(
-                            'Recorded changes, not sensitive values. Older actions are not backfilled.',
-                        )}
-                    </p>
-                </header>
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Activity Log')}
+                    description={t(
+                        'Recorded changes, not sensitive values. Older actions are not backfilled.',
+                    )}
+                />
                 <form
                     className="flex flex-wrap gap-3"
                     onSubmit={(event) => {
@@ -109,9 +115,8 @@ export default function ActivityLog({
                         filter({ subject_id: subjectId });
                     }}
                 >
-                    <select
+                    <NativeSelect
                         aria-label={t('Event')}
-                        className="h-9 max-w-full rounded-md border bg-card px-3 text-sm"
                         value={filters.event}
                         disabled={pending}
                         onChange={(event) =>
@@ -122,10 +127,9 @@ export default function ActivityLog({
                         {events.map((event) => (
                             <option key={event}>{event}</option>
                         ))}
-                    </select>
-                    <select
+                    </NativeSelect>
+                    <NativeSelect
                         aria-label={t('Resource')}
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                         value={filters.subject_type}
                         disabled={pending}
                         onChange={(event) =>
@@ -139,7 +143,7 @@ export default function ActivityLog({
                         <option value="settings">
                             {t('Application Settings')}
                         </option>
-                    </select>
+                    </NativeSelect>
                     <Input
                         aria-label={t('Resource ID')}
                         placeholder={t('Resource ID')}
@@ -172,9 +176,22 @@ export default function ActivityLog({
                     caption={t('Activity Log')}
                     onNavigate={visit}
                     empty={
-                        <p className="text-sm text-muted-foreground">
-                            {t('No activity recorded.')}
-                        </p>
+                        <EmptyState
+                            icon={History}
+                            title={t('No activity recorded.')}
+                            action={
+                                filters.event ||
+                                filters.subject_type ||
+                                filters.subject_id ? (
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => visit(index().url)}
+                                    >
+                                        {t('Reset filters')}
+                                    </Button>
+                                ) : undefined
+                            }
+                        />
                     }
                 />
             </main>

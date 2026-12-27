@@ -1,7 +1,11 @@
 import { Head, router, useForm, usePage } from '@inertiajs/react';
+import { Bell, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
-import { DataTable, type TableColumn } from '@/components/data-table';
+import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
+import { NativeSelect } from '@/components/native-select';
+import { PageHeader } from '@/components/page-header';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -11,7 +15,9 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { Spinner } from '@/components/ui/spinner';
 import { useI18n, type TranslationKey } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 import { index, read, readAll, destroy } from '@/routes/notifications';
 import type { Paginated } from '@/types/project';
 
@@ -128,84 +134,38 @@ export default function Notifications({
                 onFinish: () => setPending(false),
             },
         );
-    const columns: TableColumn<WorkspaceNotification>[] = [
-        {
-            key: 'event',
-            header: t('Event'),
-            cell: (notification) => (
-                <div className="space-y-1">
-                    <p className={!notification.read_at ? 'font-semibold' : ''}>
-                        {t(
-                            eventTitles[notification.data.event] ??
-                                'Workspace update',
-                        )}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                        {notification.data.subject_type} #
-                        {notification.data.subject_id}
-                        {notification.data.changed_fields.length > 0 &&
-                            ` · ${notification.data.changed_fields.join(', ')}`}
-                    </p>
-                </div>
-            ),
-        },
-        {
-            key: 'status',
-            header: t('Status'),
-            cell: (notification) => t(notification.read_at ? 'Read' : 'Unread'),
-        },
-        {
-            key: 'time',
-            header: t('Time'),
-            cell: (notification) => (
-                <time dateTime={notification.created_at}>
-                    {new Date(notification.created_at).toLocaleString(
-                        locale === 'id' ? 'id-ID' : 'en-US',
-                    )}
-                </time>
-            ),
-        },
-        {
-            key: 'actions',
-            header: t('Actions'),
-            cell: (notification) => (
-                <NotificationActions notification={notification} />
-            ),
-        },
-    ];
     return (
         <>
             <Head title={t('Notifications')} />
-            <main className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8">
-                <header className="flex flex-wrap justify-between gap-4">
-                    <div>
-                        <h1 className="text-2xl font-semibold">
-                            {t('Notifications')}
-                        </h1>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            {t(
-                                'Updates for your account. Opening the inbox does not mark them as read.',
-                            )}
-                        </p>
-                    </div>
-                    <Button
-                        variant="outline"
-                        disabled={
-                            allForm.processing || unreadNotificationCount === 0
-                        }
-                        onClick={() =>
-                            allForm.post(readAll().url, {
-                                preserveScroll: true,
-                            })
-                        }
-                    >
-                        {t('Mark all as read')}
-                    </Button>
-                </header>
-                <div className="flex flex-wrap gap-3">
-                    <select
+            <main
+                id="main-content"
+                className="min-w-0 space-y-6 p-4 sm:p-6 lg:p-8"
+            >
+                <PageHeader
+                    title={t('Notifications')}
+                    description={t(
+                        'Updates for your account. Opening the inbox does not mark them as read.',
+                    )}
+                    actions={
+                        <Button
+                            variant="outline"
+                            disabled={
+                                allForm.processing ||
+                                unreadNotificationCount === 0
+                            }
+                            onClick={() =>
+                                allForm.post(readAll().url, {
+                                    preserveScroll: true,
+                                })
+                            }
+                        >
+                            {t('Mark all as read')}
+                        </Button>
+                    }
+                />
+                <div className="flex flex-wrap items-center gap-3">
+                    <NativeSelect
                         aria-label={t('Notification status')}
-                        className="h-9 rounded-md border bg-card px-3 text-sm"
                         disabled={pending}
                         value={filters.status}
                         onChange={(event) =>
@@ -222,7 +182,7 @@ export default function Notifications({
                         <option value="">{t('All statuses')}</option>
                         <option value="unread">{t('Unread')}</option>
                         <option value="read">{t('Read')}</option>
-                    </select>
+                    </NativeSelect>
                     <Button
                         variant="ghost"
                         disabled={pending}
@@ -233,24 +193,170 @@ export default function Notifications({
                             )
                         }
                     >
+                        <RefreshCw className="size-4" />
                         {t('Refresh')}
                     </Button>
                 </div>
                 {Object.entries(errors).map(([key, value]) => (
                     <InputError key={key} message={String(value)} />
                 ))}
-                <DataTable
-                    rows={notifications}
-                    columns={columns}
-                    pending={pending}
-                    caption={t('Notifications')}
-                    onNavigate={visit}
-                    empty={
-                        <p className="text-sm text-muted-foreground">
-                            {t('No notifications found.')}
+                <div className="space-y-4" aria-busy={pending}>
+                    <div
+                        role="status"
+                        aria-live="polite"
+                        className={cn(
+                            'flex items-center gap-2 text-xs text-muted-foreground',
+                            pending ? 'h-5' : 'sr-only',
+                        )}
+                    >
+                        {pending && (
+                            <>
+                                <Spinner />
+                                {t('Loading results…')}
+                            </>
+                        )}
+                    </div>
+                    <div
+                        className={cn(
+                            'overflow-hidden rounded-xl border bg-card transition-opacity',
+                            pending && 'opacity-60',
+                        )}
+                    >
+                        {notifications.data.length > 0 ? (
+                            <ul className="divide-y">
+                                {notifications.data.map((notification) => {
+                                    const unread = !notification.read_at;
+
+                                    return (
+                                        <li
+                                            key={notification.id}
+                                            className={cn(
+                                                'flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between',
+                                                unread && 'bg-primary/5',
+                                            )}
+                                        >
+                                            <div className="min-w-0 space-y-1">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <p
+                                                        className={cn(
+                                                            'text-sm',
+                                                            unread &&
+                                                                'font-semibold',
+                                                        )}
+                                                    >
+                                                        {t(
+                                                            eventTitles[
+                                                                notification
+                                                                    .data.event
+                                                            ] ??
+                                                                'Workspace update',
+                                                        )}
+                                                    </p>
+                                                    <Badge
+                                                        variant={
+                                                            unread
+                                                                ? 'default'
+                                                                : 'secondary'
+                                                        }
+                                                    >
+                                                        {t(
+                                                            unread
+                                                                ? 'Unread'
+                                                                : 'Read',
+                                                        )}
+                                                    </Badge>
+                                                </div>
+                                                <p className="text-xs text-muted-foreground">
+                                                    {
+                                                        notification.data
+                                                            .subject_type
+                                                    }{' '}
+                                                    #
+                                                    {
+                                                        notification.data
+                                                            .subject_id
+                                                    }
+                                                    {notification.data
+                                                        .changed_fields.length >
+                                                        0 &&
+                                                        ` · ${notification.data.changed_fields.join(', ')}`}
+                                                </p>
+                                                <time
+                                                    dateTime={
+                                                        notification.created_at
+                                                    }
+                                                    className="block text-xs text-muted-foreground"
+                                                >
+                                                    {new Date(
+                                                        notification.created_at,
+                                                    ).toLocaleString(
+                                                        locale === 'id'
+                                                            ? 'id-ID'
+                                                            : 'en-US',
+                                                    )}
+                                                </time>
+                                            </div>
+                                            <div className="shrink-0">
+                                                <NotificationActions
+                                                    notification={notification}
+                                                />
+                                            </div>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        ) : (
+                            <EmptyState
+                                icon={Bell}
+                                title={t('No notifications found.')}
+                                action={
+                                    filters.status ? (
+                                        <Button
+                                            variant="outline"
+                                            onClick={() => visit(index().url)}
+                                        >
+                                            {t('Reset filters')}
+                                        </Button>
+                                    ) : undefined
+                                }
+                            />
+                        )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                        <p className="text-muted-foreground">
+                            {t('Results')}: {notifications.from ?? 0}–
+                            {notifications.to ?? 0} / {notifications.total} ·{' '}
+                            {t('Page')} {notifications.current_page} /{' '}
+                            {notifications.last_page}
                         </p>
-                    }
-                />
+                        <div className="flex gap-2">
+                            <Button
+                                variant="outline"
+                                disabled={
+                                    pending || !notifications.prev_page_url
+                                }
+                                onClick={() =>
+                                    notifications.prev_page_url &&
+                                    visit(notifications.prev_page_url)
+                                }
+                            >
+                                {t('Previous')}
+                            </Button>
+                            <Button
+                                variant="outline"
+                                disabled={
+                                    pending || !notifications.next_page_url
+                                }
+                                onClick={() =>
+                                    notifications.next_page_url &&
+                                    visit(notifications.next_page_url)
+                                }
+                            >
+                                {t('Next')}
+                            </Button>
+                        </div>
+                    </div>
+                </div>
             </main>
         </>
     );

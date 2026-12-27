@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { NativeSelect } from '@/components/native-select';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -23,11 +24,11 @@ export function LanguageSwitcher() {
     }, [locale]);
 
     return (
-        <select
+        <NativeSelect
             aria-label={t('Language')}
             value={locale}
             disabled={pending}
-            className="h-9 max-w-36 rounded-lg border border-input bg-background px-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
+            className="max-w-36"
             onChange={(event) => {
                 setPending(true);
                 router.post(
@@ -48,14 +49,14 @@ export function LanguageSwitcher() {
         >
             <option value="id">Indonesia</option>
             <option value="en">English</option>
-        </select>
+        </NativeSelect>
     );
 }
 
 export function PreferencesControls({
-    compact = false,
+    showTheme = true,
 }: {
-    compact?: boolean;
+    showTheme?: boolean;
 }) {
     const { t } = useI18n();
     const { appearance, updateAppearance } = useAppearance();
@@ -65,43 +66,40 @@ export function PreferencesControls({
     return (
         <div className="flex shrink-0 items-center gap-2">
             <LanguageSwitcher />
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button
-                        variant="outline"
-                        size="icon"
-                        aria-label={t('Theme')}
-                        className={
-                            compact
-                                ? 'hidden min-[380px]:inline-flex'
-                                : undefined
-                        }
-                    >
-                        <Icon className="size-4" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuRadioGroup
-                        value={appearance}
-                        onValueChange={(value) =>
-                            updateAppearance(value as Appearance)
-                        }
-                    >
-                        <DropdownMenuRadioItem value="light">
-                            <Sun className="me-2 size-4" />
-                            {t('Light')}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="dark">
-                            <Moon className="me-2 size-4" />
-                            {t('Dark')}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="system">
-                            <Monitor className="me-2 size-4" />
-                            {t('System')}
-                        </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-            </DropdownMenu>
+            {showTheme && (
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button
+                            variant="outline"
+                            size="icon"
+                            aria-label={t('Theme')}
+                        >
+                            <Icon className="size-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuRadioGroup
+                            value={appearance}
+                            onValueChange={(value) =>
+                                updateAppearance(value as Appearance)
+                            }
+                        >
+                            <DropdownMenuRadioItem value="light">
+                                <Sun className="me-2 size-4" />
+                                {t('Light')}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="dark">
+                                <Moon className="me-2 size-4" />
+                                {t('Dark')}
+                            </DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="system">
+                                <Monitor className="me-2 size-4" />
+                                {t('System')}
+                            </DropdownMenuRadioItem>
+                        </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            )}
         </div>
     );
 }

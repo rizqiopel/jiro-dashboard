@@ -57,13 +57,13 @@ export function AppSidebar() {
                     </SidebarMenuItem>
                 </SidebarMenu>
                 <Button
-                    className="absolute end-2 top-2 md:hidden"
+                    className="absolute end-2 top-1/2 size-10 -translate-y-1/2 md:hidden"
                     variant="ghost"
                     size="icon"
                     aria-label={t('Close navigation')}
                     onClick={() => setOpenMobile(false)}
                 >
-                    <X />
+                    <X className="size-4" />
                 </Button>
             </SidebarHeader>
 
