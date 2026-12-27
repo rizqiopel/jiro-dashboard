@@ -50,12 +50,12 @@ export const guides: Guide[] = [
         title: { id: 'Membaca log aktivitas', en: 'Reading the activity log' },
         content: {
             id: [
-                'Sistem → Log Aktivitas mencatat pembuatan, perubahan, dan penghapusan Project; pembuatan/perubahan pengguna; perubahan/penghapusan profil; serta pengiriman tautan password oleh Admin yang berhasil. Pilih peristiwa, jenis sumber daya, atau ID untuk memfilter. Data lama tidak ditambahkan ulang.',
+                'Sistem → Log Aktivitas mencatat pembuatan, perubahan, dan penghapusan Project serta role; pembuatan/perubahan pengguna; perubahan/penghapusan profil; perubahan default aplikasi; serta pengiriman tautan password oleh Admin yang berhasil. Pilih peristiwa, jenis sumber daya, atau ID untuk memfilter. Data lama tidak ditambahkan ulang.',
                 'Log menyimpan waktu, ID pelaku/sumber daya, kode peristiwa, dan nama kolom yang berubah—bukan nilainya. Password, token, alamat email, deskripsi Project, dan payload request tidak disalin ke log. Nama pelaku ditampilkan dari akun saat ini; setelah akun dihapus, label Akun dihapus muncul. Log tidak memiliki tombol edit/hapus.',
                 'Perubahan data dan log disimpan dalam satu transaksi; kegagalan log membatalkan perubahan. Email reset adalah efek eksternal: log dibuat setelah broker melaporkan pengiriman berhasil, bukan bukti penerimaan email. Login, penggantian password mandiri, perubahan lewat CLI/SQL, dan tamper-proof/retensi otomatis belum tercakup.',
             ],
             en: [
-                'System → Activity Log records Project creation/update/deletion, managed-user creation/update, profile update/deletion, and successful administrator password-link sends. Filter by event, resource type, or ID. Historical actions are not backfilled.',
+                'System → Activity Log records Project and role creation/update/deletion, managed-user creation/update, profile update/deletion, application-settings updates, and successful administrator password-link sends. Filter by event, resource type, or ID. Historical actions are not backfilled.',
                 'Records contain time, actor/resource IDs, event codes, and changed field names—not values. Passwords, tokens, email addresses, Project descriptions, and request payloads are not copied. Actor names come from the current account; deleted accounts show a fallback. No edit/delete UI exists.',
                 'Data changes and audit records share a transaction; audit failure rolls back the mutation. Reset email is external: logging follows broker success, not inbox receipt. Login, self-service password changes, CLI/SQL writes, tamper-proof storage, and automatic retention are not covered.',
             ],
@@ -67,12 +67,12 @@ export const guides: Guide[] = [
         title: { id: 'Pengelolaan pengguna', en: 'User management' },
         content: {
             id: [
-                'Admin membuka Sistem → Pengguna untuk mencari/filter akun, membuat pengguna, atau mengubah nama, email, role dan status aktif. Menyimpan memilih satu role baseline dan mengganti role sebelumnya.',
+                'Admin membuka Sistem → Pengguna untuk mencari/filter akun, membuat pengguna, atau mengubah nama, email, role dan status aktif. Menyimpan memilih satu role dan mengganti role sebelumnya. Role kustom yang dibuat di Role & Permission langsung tersedia di sini.',
                 'Pengguna baru tidak memiliki password default. Klik Kirim tautan password agar pengguna memilih password sendiri, lalu masuk dan verifikasi email. Pada pengembangan lokal, tautan dikirim ke log server yang harus dijaga kerahasiaannya.',
                 'Nonaktif memblokir login dan mencabut remember token/sesi database. Admin tidak dapat menonaktifkan atau menurunkan role sendiri. Harus selalu ada minimal satu Admin aktif terverifikasi; proteksi ini juga berlaku pada penghapusan profil/perubahan email. Perubahan email menghapus verifikasi.',
             ],
             en: [
-                'Admins open System → Users to search/filter accounts, create users, or change name, email, role and active status. Saving selects one baseline role and replaces previous roles.',
+                'Admins open System → Users to search/filter accounts, create users, or change name, email, role and active status. Saving selects one role and replaces previous roles. Custom roles created under Roles & Permissions are immediately available here.',
                 'New users have no default password. Send a password link so the user can choose one, then sign in and verify email. Local development delivers links to sensitive server logs.',
                 'Inactive status blocks login and revokes remember tokens/database sessions. Admins cannot deactivate or demote themselves. At least one active verified Admin must remain, including profile deletion/email changes. Email changes clear verification.',
             ],
@@ -121,14 +121,14 @@ export const guides: Guide[] = [
         },
         content: {
             id: [
-                'Gunakan ikon palet untuk memilih warna aksen, warna sidebar, radius sudut, dan mode Terang/Gelap/Sistem. Perubahan langsung ditampilkan dan disimpan di browser; Reset mengembalikan teal/sidebar gelap/radius membulat/mode sistem.',
+                'Gunakan ikon palet untuk memilih warna aksen, warna sidebar, radius sudut, dan mode Terang/Gelap/Sistem. Perubahan langsung ditampilkan dan disimpan di browser; Reset mengembalikan default aplikasi saat ini.',
                 'Bahasa Indonesia/English dipilih pada header dan disimpan lewat cookie terenkripsi serta session. Preferensi bukan pengaturan lintas perangkat.',
-                'Profil mengubah nama/email. Perubahan email dapat membutuhkan verifikasi ulang. Keamanan mengubah password dan meminta password saat ini. Jangan bagikan password atau tautan reset.',
+                'Profil mengubah nama/email. Perubahan email dapat membutuhkan verifikasi ulang. Keamanan mengubah password (meminta password saat ini) dan mengatur autentikasi dua faktor (TOTP dengan kode pemulihan). Jangan bagikan password, kode 2FA, atau tautan reset.',
             ],
             en: [
-                'Use the palette icon to choose accent color, sidebar color, corner radius, and Light/Dark/System mode. Changes preview immediately and persist in this browser; Reset restores teal/dark sidebar/rounded corners/system mode.',
+                'Use the palette icon to choose accent color, sidebar color, corner radius, and Light/Dark/System mode. Changes preview immediately and persist in this browser; Reset restores the active application defaults.',
                 'Choose Indonesia/English in the header; language is stored in an encrypted cookie and session. Preferences are not cross-device account settings.',
-                'Profile changes your name/email. Email changes can require verification again. Security changes your password and requires the current password. Never share passwords or reset links.',
+                'Profile changes your name/email. Email changes can require verification again. Security updates your password (requires current password) and manages two-factor authentication (TOTP with recovery codes). Never share passwords, 2FA codes, or reset links.',
             ],
         },
     },

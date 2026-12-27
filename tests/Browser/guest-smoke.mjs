@@ -48,6 +48,24 @@ const checks = [
         locationIncludes: '/login',
     },
     {
+        name: 'roles redirects guests to login',
+        path: '/roles',
+        status: 302,
+        locationIncludes: '/login',
+    },
+    {
+        name: 'activity log redirects guests to login',
+        path: '/activity-log',
+        status: 302,
+        locationIncludes: '/login',
+    },
+    {
+        name: 'application settings redirects guests to login',
+        path: '/application-settings',
+        status: 302,
+        locationIncludes: '/login',
+    },
+    {
         name: 'closed registration returns 404',
         path: '/register',
         status: 404,
