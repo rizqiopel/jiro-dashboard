@@ -50,14 +50,14 @@ export const guides: Guide[] = [
         title: { id: 'Membaca log aktivitas', en: 'Reading the activity log' },
         content: {
             id: [
-                'Sistem → Log Aktivitas mencatat pembuatan, perubahan, dan penghapusan Project serta role; pembuatan/perubahan pengguna; perubahan/penghapusan profil; perubahan default aplikasi; serta pengiriman tautan password oleh Admin yang berhasil. Pilih peristiwa, jenis sumber daya, atau ID untuk memfilter. Data lama tidak ditambahkan ulang.',
+                'Sistem → Log Aktivitas mencatat pembuatan, perubahan, dan penghapusan Project serta role; pembuatan/perubahan pengguna; perubahan/penghapusan profil; perubahan default aplikasi; pengiriman tautan password oleh Admin yang berhasil; serta event keamanan akun (login, logout, perubahan password, pencabutan sesi lain, dan aktivasi/nonaktivasi 2FA). Pilih peristiwa, jenis sumber daya, atau ID untuk memfilter. Data lama tidak ditambahkan ulang.',
                 'Log menyimpan waktu, ID pelaku/sumber daya, kode peristiwa, dan nama kolom yang berubah—bukan nilainya. Password, token, alamat email, deskripsi Project, dan payload request tidak disalin ke log. Nama pelaku ditampilkan dari akun saat ini; setelah akun dihapus, label Akun dihapus muncul. Log tidak memiliki tombol edit/hapus.',
-                'Perubahan data dan log disimpan dalam satu transaksi; kegagalan log membatalkan perubahan. Email reset adalah efek eksternal: log dibuat setelah broker melaporkan pengiriman berhasil, bukan bukti penerimaan email. Login, penggantian password mandiri, perubahan lewat CLI/SQL, dan tamper-proof/retensi otomatis belum tercakup.',
+                'Perubahan data dan log disimpan dalam satu transaksi; kegagalan log membatalkan perubahan. Email reset adalah efek eksternal: log dibuat setelah broker melaporkan pengiriman berhasil, bukan bukti penerimaan email. Perubahan lewat CLI/SQL dan tamper-proof/retensi otomatis belum tercakup.',
             ],
             en: [
-                'System → Activity Log records Project and role creation/update/deletion, managed-user creation/update, profile update/deletion, application-settings updates, and successful administrator password-link sends. Filter by event, resource type, or ID. Historical actions are not backfilled.',
+                'System → Activity Log records Project and role creation/update/deletion, managed-user creation/update, profile update/deletion, application-settings updates, successful administrator password-link sends, and account security events (login, logout, password updates, revoking other sessions, and 2FA lifecycle). Filter by event, resource type, or ID. Historical actions are not backfilled.',
                 'Records contain time, actor/resource IDs, event codes, and changed field names—not values. Passwords, tokens, email addresses, Project descriptions, and request payloads are not copied. Actor names come from the current account; deleted accounts show a fallback. No edit/delete UI exists.',
-                'Data changes and audit records share a transaction; audit failure rolls back the mutation. Reset email is external: logging follows broker success, not inbox receipt. Login, self-service password changes, CLI/SQL writes, tamper-proof storage, and automatic retention are not covered.',
+                'Data changes and audit records share a transaction; audit failure rolls back the mutation. Reset email is external: logging follows broker success, not inbox receipt. CLI/SQL writes, tamper-proof storage, and automatic retention are not covered.',
             ],
         },
     },
@@ -123,12 +123,12 @@ export const guides: Guide[] = [
             id: [
                 'Gunakan ikon palet untuk memilih warna aksen, warna sidebar, radius sudut, dan mode Terang/Gelap/Sistem. Perubahan langsung ditampilkan dan disimpan di browser; Reset mengembalikan default aplikasi saat ini.',
                 'Bahasa Indonesia/English dipilih pada header dan disimpan lewat cookie terenkripsi serta session. Preferensi bukan pengaturan lintas perangkat.',
-                'Profil mengubah nama/email. Perubahan email dapat membutuhkan verifikasi ulang. Keamanan mengubah password (meminta password saat ini) dan mengatur autentikasi dua faktor (TOTP dengan kode pemulihan). Jangan bagikan password, kode 2FA, atau tautan reset.',
+                'Profil mengubah nama/email. Perubahan email dapat membutuhkan verifikasi ulang. Keamanan mengubah password (meminta password saat ini), mengatur autentikasi dua faktor (TOTP dengan kode pemulihan), serta mengelola sesi browser aktif (bila memakai driver database). Jangan bagikan password, kode 2FA, atau tautan reset.',
             ],
             en: [
                 'Use the palette icon to choose accent color, sidebar color, corner radius, and Light/Dark/System mode. Changes preview immediately and persist in this browser; Reset restores the active application defaults.',
                 'Choose Indonesia/English in the header; language is stored in an encrypted cookie and session. Preferences are not cross-device account settings.',
-                'Profile changes your name/email. Email changes can require verification again. Security updates your password (requires current password) and manages two-factor authentication (TOTP with recovery codes). Never share passwords, 2FA codes, or reset links.',
+                'Profile changes your name/email. Email changes can require verification again. Security updates your password (requires current password), manages two-factor authentication (TOTP with recovery codes), and signs out other active browser sessions (when using the database driver). Never share passwords, 2FA codes, or reset links.',
             ],
         },
     },

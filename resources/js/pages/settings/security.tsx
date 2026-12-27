@@ -6,6 +6,10 @@ import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import {
+    ActiveSessions,
+    type BrowserSession,
+} from '@/components/active-sessions';
 import { TwoFactorSettings } from '@/components/two-factor-settings';
 import { edit } from '@/routes/security';
 import { useI18n } from '@/lib/i18n';
@@ -16,6 +20,8 @@ type Props = {
     canManageTwoFactor?: boolean;
     twoFactorEnabled?: boolean;
     requiresConfirmation?: boolean;
+    supportsSessionManagement?: boolean;
+    sessions?: BrowserSession[];
 };
 
 export default function Security(props: Props) {
@@ -133,6 +139,10 @@ export default function Security(props: Props) {
                             props.requiresConfirmation,
                         )}
                     />
+                )}
+
+                {props.supportsSessionManagement && (
+                    <ActiveSessions sessions={props.sessions ?? []} />
                 )}
             </div>
         </>

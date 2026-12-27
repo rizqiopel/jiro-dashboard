@@ -11,7 +11,27 @@ use Spatie\Permission\Models\Role;
 
 class RecordActivity
 {
-    public const EVENTS = ['project.created', 'project.updated', 'project.deleted', 'user.created', 'user.updated', 'user.password-link-sent', 'profile.updated', 'profile.deleted', 'role.created', 'role.updated', 'role.deleted', 'settings.updated'];
+    public const EVENTS = [
+        'auth.login',
+        'auth.logout',
+        'auth.two-factor-enabled',
+        'auth.two-factor-confirmed',
+        'auth.two-factor-disabled',
+        'project.created',
+        'project.updated',
+        'project.deleted',
+        'user.created',
+        'user.updated',
+        'user.password-link-sent',
+        'profile.updated',
+        'profile.password-updated',
+        'profile.deleted',
+        'sessions.other-revoked',
+        'role.created',
+        'role.updated',
+        'role.deleted',
+        'settings.updated',
+    ];
 
     /** @param list<string> $fields */
     public function record(?User $actor, Project|User|Role|WorkspaceSetting $subject, string $event, array $fields = []): void

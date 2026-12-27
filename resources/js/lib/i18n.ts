@@ -356,6 +356,17 @@ const indonesian = {
         'Pindahkan pengguna sebelum menghapus role ini.',
     'This permanently removes the custom role. This cannot be undone.':
         'Role kustom akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.',
+    'Browser sessions': 'Sesi browser',
+    'Manage and sign out your active sessions on other browsers and devices.':
+        'Kelola dan keluar dari sesi aktif Anda di browser maupun perangkat lain.',
+    'This device': 'Perangkat ini',
+    'Unknown IP': 'IP tidak diketahui',
+    'Last active': 'Terakhir aktif',
+    'No active sessions recorded.': 'Tidak ada sesi aktif tercatat.',
+    'Sign out other sessions': 'Keluar dari sesi lain',
+    'Sign out other browser sessions': 'Keluar dari sesi browser lain',
+    'Enter your current password to confirm signing out of your other browser sessions across all devices.':
+        'Masukkan password saat ini untuk mengonfirmasi keluar dari seluruh sesi browser di perangkat lain.',
 } as const;
 
 export type Locale = 'id' | 'en';
