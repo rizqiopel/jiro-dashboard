@@ -20,7 +20,7 @@ Closed registration; email/password authentication, reset/verification, TOTP two
 | `resources/js/pages/`, `layouts/`, `components/` | Typed page UI, shell, reusable primitives |
 | `resources/js/lib/`, `hooks/`, `types/` | Navigation/translations, theme/flash logic, contracts |
 | `resources/css/app.css`, `public/jiro-icon.svg` | Semantic styling and original brand icon |
-| `lang/`, `tests/Feature/`, `tests/Browser/` | Backend translations, isolated regression tests, guest smoke check |
+| `lang/`, `tests/Feature/`, `tests/Browser/` | Backend translations, isolated regression tests, guest & authenticated HTTP/Inertia E2E smoke checks |
 
 Browser → Laravel auth/verification → validated query/request and policy → Eloquent → Inertia response → React page. UI action visibility is not authorization. Routes use Wayfinder-generated functions in ignored `resources/js/routes/`; build generates these files. Do not edit generated route/action files.
 
@@ -28,4 +28,4 @@ SQLite is the verified local database. Application Settings persist default bran
 
 ## Reuse and release boundaries
 
-Start a new application from source and lockfiles, never from this workspace's secrets/database. Follow `SETUP.md`, `DESIGN_SYSTEM.md`, and `ADDING_MODULES.md`. Production guidance is in `DEPLOYMENT.md`; no real hosting deployment is claimed. Maintained E2E/Vitest automation and non-SQLite verification remain deferred.
+Start a new application from source and lockfiles, never from this workspace's secrets/database. Follow `SETUP.md`, `DESIGN_SYSTEM.md`, and `ADDING_MODULES.md`. Production guidance is in `DEPLOYMENT.md`; no real hosting deployment is claimed. Vitest frontend unit tests (`npm run test:unit`) and dependency-free HTTP/Inertia guest and authenticated E2E smoke checks (`tests/Browser/*.mjs`) run in CI. Real browser DOM/visual E2E automation (e.g. Playwright) and non-SQLite database verification remain deferred.

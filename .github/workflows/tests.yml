@@ -41,3 +41,43 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+
+      - name: Run Guest & Authenticated E2E Smoke Checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          DB_DATABASE="${RUNNER_TEMP}/jiro-e2e.sqlite"
+          export DB_DATABASE
+          cp database/database.sqlite "$DB_DATABASE"
+
+          export JIRO_E2E_EMAIL="e2e-ci@example.test"
+          JIRO_E2E_PASSWORD="Ci!$(openssl rand -hex 12)Aa1"
+          export JIRO_E2E_PASSWORD
+
+          php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+          $app = require 'bootstrap/app.php';
+          $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          $user = App\Models\User::firstOrCreate(
+              ['email' => getenv('JIRO_E2E_EMAIL')],
+              ['name' => 'E2E CI', 'password' => getenv('JIRO_E2E_PASSWORD')],
+          );
+          $user->forceFill(['email_verified_at' => now(), 'is_active' => true])->save();
+          $user->assignRole('Admin');
+          PHP
+
+          php artisan serve --host=127.0.0.1 --port=8011 --no-reload >/tmp/jiro-e2e-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -f "$DB_DATABASE"' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8011/up >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          curl -sf http://127.0.0.1:8011/up >/dev/null
+          node tests/Browser/guest-smoke.mjs http://127.0.0.1:8011
+          node tests/Browser/authenticated-e2e.mjs http://127.0.0.1:8011

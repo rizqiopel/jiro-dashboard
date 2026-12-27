@@ -2,7 +2,7 @@
 
 Reusable Laravel + Inertia.js + React dashboard starter, built as an original and extensible application foundation.
 
-**Included:** Authentication and access controls, responsive shell and theme customizer, Project CRUD, user management, activity log, notifications, application settings, Help, and Documentation. Clean setup and production-like cached runtime checks have passed locally. Hosting deployment and maintained E2E/Vitest automation are not included or claimed.
+**Included:** Authentication and access controls (including Fortify TOTP 2FA with recovery codes and database active-session management), live permission-aware Overview dashboard, responsive shell and theme customizer, Project CRUD, user management, custom Role & Permission management (`/roles`), activity log (including auth/security lifecycle events), notifications, application settings, Help, Documentation, Vitest unit tests, and dependency-free HTTP/Inertia guest & authenticated E2E smoke checks. Hosting deployment, real browser DOM/visual E2E automation (e.g. Playwright), and non-SQLite verification are not claimed.
 
 ## Fresh copy
 
