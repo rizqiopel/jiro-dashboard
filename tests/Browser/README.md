@@ -14,7 +14,23 @@ It requests only public endpoints: login form, health check, guest redirects for
 
 Use a throwaway server and database. Never point it at a production host.
 
-## Authenticated UI QA protocol
+## Authenticated end-to-end check (runnable, no dependencies)
+
+Runs real HTTP/CSRF/Inertia flows (login, live dashboard, Project CRUD + search, custom Role create/delete, password-confirmed Security page with 2FA & opaque sessions, Activity Log, locale switch, and logout) against a **disposable** SQLite copy:
+
+```powershell
+Copy-Item database\database.sqlite "$env:TEMP\jiro-qa.sqlite"
+$env:DB_DATABASE = "$env:TEMP\jiro-qa.sqlite"
+php artisan serve --host=127.0.0.1 --port=8011 --no-reload
+# in a second terminal (create a throwaway Admin in that copy first)
+$env:JIRO_E2E_EMAIL = "qa@example.test"
+$env:JIRO_E2E_PASSWORD = "your-throwaway-password"
+node tests/Browser/authenticated-e2e.mjs http://127.0.0.1:8011
+```
+
+Stop the server and remove `$env:TEMP\jiro-qa.sqlite` afterward. Never point it at a production host or real administrator account.
+
+## Manual visual QA protocol
 
 Authenticated browser flows (roles, CRUD, settings, theme, notifications, narrow viewports) are not automated here yet. Earlier QA scripts were created in a temporary directory and no longer exist; when such a flow is verified again, keep the script in this directory so it can be rerun.
 
