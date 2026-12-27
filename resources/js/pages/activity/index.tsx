@@ -9,6 +9,7 @@ import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { getActivityEventLabel } from '@/lib/activity';
 import { useI18n } from '@/lib/i18n';
 import { index } from '@/routes/activity';
 import type { Paginated } from '@/types/project';
@@ -78,9 +79,17 @@ export default function ActivityLog({
             key: 'event',
             header: t('Event'),
             cell: (activity) => (
-                <Badge variant="outline" className="font-mono font-normal">
-                    {activity.event}
-                </Badge>
+                <div className="space-y-1">
+                    <p className="text-sm font-medium text-foreground">
+                        {getActivityEventLabel(activity.event, t)}
+                    </p>
+                    <Badge
+                        variant="outline"
+                        className="font-mono text-[11px] font-normal"
+                    >
+                        {activity.event}
+                    </Badge>
+                </div>
             ),
         },
         {

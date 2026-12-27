@@ -70,7 +70,7 @@ export function AppSidebar() {
             <Button
                 variant="outline"
                 size="icon"
-                className="absolute top-20 -right-3 z-30 hidden size-6 rounded-full border-border bg-background text-foreground shadow-sm md:flex"
+                className="absolute top-16 -right-3 z-30 hidden size-6 -translate-y-1/2 rounded-full border-border bg-background text-foreground shadow-sm md:flex"
                 aria-label={t(
                     state === 'expanded'
                         ? 'Collapse sidebar'
@@ -86,7 +86,7 @@ export function AppSidebar() {
                 )}
             </Button>
 
-            <SidebarContent className="gap-6 py-6">
+            <SidebarContent className="gap-4 py-4">
                 <NavMain items={mainItems} label={t('Workspace')} />
                 <NavMain
                     items={visibleNavigation(

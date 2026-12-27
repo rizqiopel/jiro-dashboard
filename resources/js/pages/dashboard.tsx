@@ -12,6 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { getActivityEventLabel } from '@/lib/activity';
 import { useI18n } from '@/lib/i18n';
 import { accountNavigation, visibleNavigation } from '@/lib/navigation';
 import { dashboard } from '@/routes';
@@ -347,7 +348,13 @@ export default function Dashboard({
                                                     >
                                                         <div className="min-w-0 flex-1 space-y-1">
                                                             <div className="flex flex-wrap items-center gap-2">
-                                                                <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+                                                                <span className="font-medium text-foreground">
+                                                                    {getActivityEventLabel(
+                                                                        activity.event,
+                                                                        t,
+                                                                    )}
+                                                                </span>
+                                                                <code className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
                                                                     {
                                                                         activity.event
                                                                     }

@@ -15,7 +15,7 @@ void createInertiaApp({
             typeof document === 'undefined'
                 ? appName
                 : document.documentElement.dataset.appName || appName;
-        return title ? `${title} - ${name}` : name;
+        return title && title !== name ? `${title} - ${name}` : name;
     },
     layout: (name) => {
         switch (true) {

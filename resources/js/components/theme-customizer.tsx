@@ -29,8 +29,8 @@ const accentOptions: { value: CustomTheme['accent']; swatch: string }[] = [
 
 const radiusOptions: { value: CustomTheme['radius']; preview: string }[] = [
     { value: 'square', preview: 'rounded-[2px]' },
-    { value: 'rounded', preview: 'rounded-md' },
-    { value: 'soft', preview: 'rounded-xl' },
+    { value: 'rounded', preview: 'rounded-[6px]' },
+    { value: 'soft', preview: 'rounded-[10px]' },
 ];
 
 export function ThemeCustomizer() {
